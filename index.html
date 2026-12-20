@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <title>Эпоха стали — Книга и Полевая тетрадь Сколля</title>
+  <title>Пепел и Сталь — Книга и Полевая тетрадь Сколля</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <style>
     :root {
@@ -41,10 +41,20 @@
     .cover-box {
       max-width: 680px;
       width: 100%;
-      padding: 55px 35px;
-      background: rgba(18, 16, 14, 0.85);
+      padding: 45px 35px;
+      background: rgba(18, 16, 14, 0.88);
       border: 1px solid #3a322b;
       box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85);
+    }
+
+    .cover-image {
+      max-width: 260px;
+      width: 100%;
+      height: auto;
+      border: 1px solid var(--accent-copper);
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.75);
+      margin-bottom: 24px;
+      display: inline-block;
     }
 
     .cover-tag {
@@ -52,7 +62,7 @@
       text-transform: uppercase;
       letter-spacing: 0.2em;
       color: var(--accent-copper);
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .cover-title {
@@ -60,7 +70,7 @@
       color: #f2ebe1;
       text-transform: uppercase;
       letter-spacing: 0.06em;
-      margin: 0 0 18px;
+      margin: 0 0 16px;
       line-height: 1.2;
     }
 
@@ -68,7 +78,7 @@
       font-style: italic;
       color: var(--text-muted);
       max-width: 520px;
-      margin: 0 auto 35px;
+      margin: 0 auto 32px;
       font-size: 0.98em;
     }
 
@@ -122,9 +132,7 @@
     }
 
     /* Читалка */
-    #reader-screen {
-      display: none;
-    }
+    #reader-screen { display: none; }
 
     .top-bar {
       position: sticky;
@@ -158,8 +166,16 @@
       padding: 4px 6px;
     }
 
-    .nav-link:hover, .nav-link.active {
-      color: var(--accent-copper);
+    .nav-link:hover, .nav-link.active { color: var(--accent-copper); }
+
+    .badge-count {
+      display: inline-block;
+      background: var(--accent-ember);
+      color: #f2ebe1;
+      font-size: 0.78em;
+      padding: 1px 7px;
+      border-radius: 10px;
+      margin-left: 5px;
     }
 
     .chapter-select {
@@ -172,7 +188,6 @@
       max-width: 280px;
     }
 
-    /* Полоса прогресса */
     .progress-wrap {
       width: 100%;
       height: 2px;
@@ -190,10 +205,9 @@
       transition: width 0.1s ease;
     }
 
-    /* Текст страницы */
     .page-container {
       max-width: 740px;
-      margin: 40px auto 80px;
+      margin: 40px auto 90px;
       padding: 45px 40px;
       background-color: var(--bg-card);
       border: 1px solid var(--border-color);
@@ -256,28 +270,121 @@
       text-indent: 0 !important;
     }
 
-    /* Карточки справочника */
+    /* Кнопка фоновой музыки */
+    .music-toggle {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      z-index: 300;
+      background: rgba(18, 16, 14, 0.9);
+      border: 1px solid var(--border-color);
+      color: var(--text-muted);
+      padding: 8px 14px;
+      font-family: Georgia, serif;
+      font-size: 0.82em;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .music-toggle:hover, .music-toggle.playing {
+      border-color: var(--accent-copper);
+      color: var(--accent-copper);
+    }
+
+    .unlock-toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 300;
+      background: #1c1916;
+      border: 1px solid var(--accent-copper);
+      border-left: 4px solid var(--accent-ember);
+      color: #f2ebe1;
+      padding: 14px 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+      font-size: 0.9em;
+      max-width: 320px;
+      cursor: pointer;
+      display: none;
+    }
+
+    .notebook-status {
+      text-align: center;
+      font-size: 0.9em;
+      color: var(--text-muted);
+      margin-bottom: 28px;
+      padding: 10px;
+      background: rgba(0, 0, 0, 0.25);
+      border: 1px dashed var(--border-color);
+    }
+
+    .lore-section-title {
+      font-size: 1.35em;
+      color: #f2ebe1;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 8px;
+      margin: 32px 0 18px;
+    }
+
     .lore-card {
       border: 1px solid var(--border-color);
-      background: rgba(0, 0, 0, 0.2);
+      background: rgba(0, 0, 0, 0.22);
       padding: 20px 24px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
+    }
+
+    .lore-card-meta {
+      font-size: 0.8em;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent-copper);
+      margin-bottom: 6px;
     }
 
     .lore-card h3 {
       margin: 0 0 10px;
-      color: var(--accent-copper);
+      color: #f2ebe1;
       font-size: 1.25em;
     }
 
     .lore-card p {
       text-indent: 0;
       text-align: left;
-      margin: 0 0 8px;
+      margin: 0 0 10px;
       font-size: 0.96em;
     }
 
-    /* Перелистывание внизу */
+    .margin-note {
+      margin-top: 14px;
+      padding: 12px 16px;
+      background: rgba(255, 255, 255, 0.025);
+      border-left: 2px solid var(--accent-copper);
+      font-style: italic;
+      font-size: 0.92em;
+      color: #c7bdb0;
+    }
+
+    .margin-note strong {
+      font-style: normal;
+      color: var(--accent-copper);
+      display: block;
+      font-size: 0.88em;
+      margin-bottom: 4px;
+    }
+
+    .locked-card {
+      border: 1px dashed #2e2924;
+      background: rgba(10, 9, 8, 0.4);
+      padding: 18px 24px;
+      margin-bottom: 14px;
+      color: #696055;
+      font-style: italic;
+      font-size: 0.92em;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
     .bottom-nav {
       display: flex;
       justify-content: space-between;
@@ -288,10 +395,7 @@
     }
 
     @media (max-width: 640px) {
-      .page-container {
-        margin: 15px 10px 50px;
-        padding: 28px 20px;
-      }
+      .page-container { margin: 15px 10px 70px; padding: 28px 20px; }
       .cover-title { font-size: 2.1em; }
       body { font-size: 17px; }
       .bottom-nav { flex-direction: column; }
@@ -301,19 +405,25 @@
 </head>
 <body>
 
+<!-- Аудиоплеер для фоновой музыки (music.mp3) -->
+<audio id="bg-music" src="music.mp3" loop preload="auto"></audio>
+<button class="music-toggle" id="music-btn" onclick="toggleMusic()">Звук: Выкл</button>
+
 <div class="progress-wrap"><div class="progress-bar" id="progress-bar"></div></div>
+<div class="unlock-toast" id="unlock-toast" onclick="openNotebook()"></div>
 
 <!-- ОБЛОЖКА -->
 <div id="cover-screen">
   <div class="cover-box">
+    <img src="cover.jpg" alt="Обложка книги" class="cover-image" onerror="this.style.display='none'">
     <div class="cover-tag">Художественная летопись • Эпоха стали</div>
     <h1 class="cover-title">Пепел и Сталь</h1>
     <div class="cover-quote">
       «Вне света Святого Огня всё живое — лишь добыча. Держи порох сухим, смазывай замки жиром и не сходи с дороги после заката».
     </div>
     <div class="cover-actions" id="cover-actions">
-      <button class="btn btn-primary" onclick="openPage(0)">Читать с Главы 1</button>
-      <button class="btn" onclick="openPage(3)">Полевая тетрадь Сколля</button>
+      <button class="btn btn-primary" onclick="startReading(0)">Читать с Главы 1</button>
+      <button class="btn" onclick="startNotebook()">Полевая тетрадь Сколля</button>
     </div>
   </div>
 </div>
@@ -323,10 +433,12 @@
   <div class="top-bar">
     <div class="top-nav-links">
       <button class="nav-link" onclick="showCover()">← На обложку</button>
-      <button class="nav-link" id="tab-book" onclick="openPage(0)">Книга</button>
-      <button class="nav-link" id="tab-lore" onclick="openPage(3)">Полевая тетрадь (Свод)</button>
+      <button class="nav-link" id="tab-book" onclick="openChapter(currentChapterIdx)">Книга</button>
+      <button class="nav-link" id="tab-lore" onclick="openNotebook()">
+        Полевая тетрадь <span class="badge-count" id="notebook-badge">0</span>
+      </button>
     </div>
-    <select class="chapter-select" id="chapter-select" onchange="openPage(Number(this.value))"></select>
+    <select class="chapter-select" id="chapter-select" onchange="openChapter(Number(this.value))"></select>
   </div>
 
   <div class="page-container">
@@ -336,11 +448,13 @@
     <div class="bottom-nav" id="bottom-nav"></div>
   </div>
 </div>
-
 <script>
-const PAGES = [
+/* ==========================================================================
+   1. ГЛАВЫ КНИГИ
+   ========================================================================== */
+const CHAPTERS = [
   {
-    type: 'book',
+    chapterNum: 1,
     label: 'Книга I • Глава 1',
     title: 'Глава 1. Тёплый дым и угольный след',
     epigraph: [
@@ -406,7 +520,7 @@ const PAGES = [
     ]
   },
   {
-    type: 'book',
+    chapterNum: 2,
     label: 'Книга I • Глава 2',
     title: 'Глава 2. Дорога в Белый Предел',
     paragraphs: [
@@ -463,7 +577,7 @@ const PAGES = [
     ]
   },
   {
-    type: 'book',
+    chapterNum: 3,
     label: 'Книга I • Глава 3',
     title: 'Глава 3. Искра в кузнице и сталь на плацу',
     paragraphs: [
@@ -498,72 +612,157 @@ const PAGES = [
       'Вечерами Рой рисовал углём на обрывках пергамента кривые карты Восточного Архипелага и травил историю про капитана из Солёного Берега, который проиграл в кости собственный якорь, а потом три месяца держал корабль на мели, привязав его за ржавую цепь к прибрежной сосне. Борн делился лишним куском мяса с ужина и всегда вставал в пару на плацу. А неразлучные Кай и Ленц, способные куском проволоки вскрыть замок на кухне Скриптория и знавшие все лазы в нижних галереях, первыми свистели, если по коридору шёл с проверкой брат Ансельм.',
       'Память о прошлом так и не вернулась — за гранью того дня, когда Эдвин поднял люк на пепелище, всё ещё стояла глухая стена. А в одну из суббот, когда ему исполнилось пятнадцать, в мастерскую заглянул десятник Эдвин — не с проверкой, а с увольнительной грамотой от командора Варна.'
     ]
+  }
+];
+
+/* ==========================================================================
+   2. ЗАПИСИ ПОЛЕВОЙ ТЕТРАДИ (Открываются автоматически по мере чтения глав)
+   ========================================================================== */
+const LORE_ENTRIES = [
+  {
+    category: 'world',
+    unlockChapter: 1,
+    meta: 'Вводный свод • География',
+    title: 'Пять регионов континента',
+    text: '1. Южный Ледяной Предел — полярные ветра дуют с юга; тундра, ледяные торосы и белые бастионы Соборной Цитадели Ордена.\n2. Северная Стеклянная Пустыня — катастрофическая выжженная пустошь на севере, где песок спёкся в чёрное стекло и снег не ложится.\n3. Западное Дикое Поле — пограничная степь и лесостепь между южным холодом и северным жаром; земля хуторов и наёмников.\n4. Восточный Осколочный Архипелаг — тёплое побережье, фьорды, вольные порты и контрабандисты.\n5. Срединная Саванна и Рыжее Плато — жаркое внутреннее плато, перекрёсток караванных путей.'
   },
   {
-    type: 'lore',
-    label: 'Полевая тетрадь Сколля • Свод',
-    title: 'Пять регионов и Шкала угроз',
-    epigraph: [
-      '«Пусть лежит в мешке. Если сгину где-нибудь в овраге или в чащобе, может, другой беглец найдёт. Тогда хоть не вслепую пойдёт».'
-    ],
-    epigraphSource: '— Из полевых записей Сколля',
-    cards: [
+    category: 'world',
+    unlockChapter: 2,
+    meta: 'Памятка охотника • Классификация',
+    title: 'Шкала угроз Скверны (Индексы I–III)',
+    text: 'Индекс I (Локальная) — тварь приграничья; уязвима для обычной стали, огня и выстрела.\nИндекс II (Тактическая) — смертельна в лобовом столкновении даже для отряда; обладает броней, регенерацией или бьёт мимо защиты (ядом, спорами, звуком). Требует фильтров и подготовки.\nИндекс III (Аномальная) — древние существа, матки выводков и высшие прорывы; обычная сталь бесполезна, спасает только бегство или критический жар.'
+  },
+  {
+    category: 'persons',
+    unlockChapter: 2,
+    meta: 'Досье • Орден Святого Огня',
+    title: 'Десятник Эдвин (Старый Пёс)',
+    text: 'Старший полевой десятник «Псов Пепла». Сухопарый ветеран со шрамом от виска до подбородка и связкой соляных амулетов на кирасе. Прагматичный солдат, который презирает интриганов Скриптория и держит слово. Именно он вытащил Сколля из погреба на пепелище, дал ему имя и поручился за него головой перед командором Варном.',
+    notes: [
       {
-        title: '1. Южный Ледяной Предел (Тундра и вечная зима — Юг)',
-        text: 'Холодные полярные ветра дуют с южного края континента. Бескрайняя морозная тундра, заснеженная тайга и ледяные торосы. Здесь высятся неприступные белые бастионы и Соборная Цитадель Ордена Святого Огня.'
-      },
-      {
-        title: '2. Северная Стеклянная Пустыня и Пепельные Барханы (Север)',
-        text: 'Катастрофическая пустыня на севере континента. Песок местами спёкся в чёрное стекло, а земля до сих пор хранит внутренний жар, не давая снегу лечь. Официально проклятая «зона отчуждения», куда ссылают отступников.'
-      },
-      {
-        title: '3. Западное Дикое Поле и Суходолье (Запад)',
-        text: 'Широкая равнина между южными льдами и северной пустошью. На стыке ледяных ветров и горячего суховея гуляют постоянные бури и плотные туманы. Буферная земля вольных наёмников, укреплённых хуторов и охотников на Скверну.'
-      },
-      {
-        title: '4. Восточный Осколочный Архипелаг и Солёный Берег (Восток)',
-        text: 'Восточный край континента расколот на десятки скалистых островов, фьордов и солёных плавней, омываемых тёплым течением. Царство вольных портов, контрабандистов и купеческих гильдий, куда не дотягивается рука Ордена.'
-      },
-      {
-        title: '5. Срединная Саванна и Рыжее Плато (Центр)',
-        text: 'Высокое внутреннее плато, закрытое от холодных ветров горной грядой. Жаркий сухой климат и высокая выгоревшая трава. Перекрёсток всех караванных путей континента.'
-      },
-      {
-        title: 'Шкала угроз: Индексы I, II и III',
-        text: 'Индекс I (Локальная) — тварь приграничья, уязвима для обычной стали и выстрела. Индекс II (Тактическая) — смертельна в лобовом столкновении, требует фильтров, спецсредств и подготовки. Индекс III (Аномальная) — высшая или древняя угроза, которую не берёт обычное оружие; спасает только бегство или критический жар.'
+        unlockChapter: 3,
+        author: 'Заметка Сколля на полях:',
+        text: '«Всё, что я умею в бою — от правильной стойки с баклером до привычки смазывать замки жиром перед выходом в метель — вбил в меня он».'
       }
     ]
   }
 ];
 
-let currentIdx = 0;
+const EMPTY_SLOTS_COUNT = 6;
+let currentChapterIdx = 0;
 let isRestoring = false;
+let toastTimer = null;
+
+/* ==========================================================================
+   3. ЛОГИКА ФОНОВОЙ МУЗЫКИ (music.mp3)
+   ========================================================================== */
+const bgMusic = document.getElementById('bg-music');
+const musicBtn = document.getElementById('music-btn');
+bgMusic.volume = 0.25; // Комфортная фоновая громкость (25%)
+
+function playMusicAuto() {
+  if (localStorage.getItem('epoha_stali_muted') === '1') return;
+  if (bgMusic.paused) {
+    bgMusic.play().then(() => {
+      musicBtn.textContent = 'Звук: Вкл';
+      musicBtn.classList.add('playing');
+    }).catch(() => {});
+  }
+}
+
+function toggleMusic() {
+  if (bgMusic.paused) {
+    localStorage.setItem('epoha_stali_muted', '0');
+    bgMusic.play().then(() => {
+      musicBtn.textContent = 'Звук: Вкл';
+      musicBtn.classList.add('playing');
+    }).catch(() => {
+      alert('Загрузите файл music.mp3 в корень репозитория, чтобы заиграла музыка.');
+    });
+  } else {
+    localStorage.setItem('epoha_stali_muted', '1');
+    bgMusic.pause();
+    musicBtn.textContent = 'Звук: Выкл';
+    musicBtn.classList.remove('playing');
+  }
+}
+
+function startReading(idx, scroll = 0) {
+  playMusicAuto();
+  openChapter(idx, scroll);
+}
+
+function startNotebook() {
+  playMusicAuto();
+  openNotebook();
+}
+
+/* ==========================================================================
+   4. ЛОГИКА СОХРАНЕНИЯ ПРОГРЕССА И ОТОБРАЖЕНИЯ
+   ========================================================================== */
+function getProgress() {
+  try {
+    const raw = localStorage.getItem('epoha_stali_save_v2');
+    if (raw) return JSON.parse(raw);
+  } catch (e) {}
+  return { currentIdx: 0, scroll: 0, maxChapter: 1 };
+}
+
+function saveProgress(idx, scroll) {
+  const prev = getProgress();
+  const chNum = CHAPTERS[idx].chapterNum;
+  const newMax = Math.max(prev.maxChapter || 1, chNum);
+
+  if (newMax > (prev.maxChapter || 1)) {
+    const unlockedNow = LORE_ENTRIES.filter(e => e.unlockChapter === newMax);
+    if (unlockedNow.length > 0) {
+      showToast('Полевая тетрадь обновлена: открыта запись «' + unlockedNow[0].title + '»');
+    }
+  }
+
+  localStorage.setItem('epoha_stali_save_v2', JSON.stringify({
+    currentIdx: idx,
+    scroll: scroll,
+    maxChapter: newMax
+  }));
+  updateNotebookBadge();
+}
+
+function showToast(msg) {
+  const t = document.getElementById('unlock-toast');
+  t.textContent = msg + ' (нажмите, чтобы открыть)';
+  t.style.display = 'block';
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { t.style.display = 'none'; }, 5500);
+}
+
+function updateNotebookBadge() {
+  const maxCh = getProgress().maxChapter || 1;
+  const openCount = LORE_ENTRIES.filter(e => e.unlockChapter <= maxCh).length;
+  document.getElementById('notebook-badge').textContent = openCount;
+}
 
 function init() {
   const select = document.getElementById('chapter-select');
   select.innerHTML = '';
-  PAGES.forEach((p, i) => {
+  CHAPTERS.forEach((c, i) => {
     const opt = document.createElement('option');
     opt.value = i;
-    opt.textContent = p.title;
+    opt.textContent = c.title;
     select.appendChild(opt);
   });
 
-  // Проверяем сохранённый прогресс читателя
-  const saved = localStorage.getItem('epoha_stali_progress');
-  if (saved) {
-    try {
-      const data = JSON.parse(saved);
-      if (typeof data.idx === 'number' && PAGES[data.idx]) {
-        const actions = document.getElementById('cover-actions');
-        const btn = document.createElement('button');
-        btn.className = 'btn btn-resume';
-        btn.textContent = 'Продолжить: ' + PAGES[data.idx].title.split('.')[0];
-        btn.onclick = () => openPage(data.idx, data.scroll || 0);
-        actions.appendChild(btn);
-      }
-    } catch (e) {}
+  const saved = getProgress();
+  if (saved.currentIdx > 0 || saved.scroll > 120) {
+    const actions = document.getElementById('cover-actions');
+    const btn = document.createElement('button');
+    btn.className = 'btn btn-resume';
+    btn.textContent = 'Продолжить: ' + CHAPTERS[saved.currentIdx].title.split('.')[0];
+    btn.onclick = () => startReading(saved.currentIdx, saved.scroll || 0);
+    actions.appendChild(btn);
   }
+  updateNotebookBadge();
 }
 
 function showCover() {
@@ -572,79 +771,63 @@ function showCover() {
   window.scrollTo(0, 0);
 }
 
-function openPage(idx, restoreScroll = 0) {
-  currentIdx = idx;
-  const page = PAGES[idx];
+function openChapter(idx, restoreScroll = 0) {
+  currentChapterIdx = idx;
+  const ch = CHAPTERS[idx];
 
   document.getElementById('cover-screen').style.display = 'none';
   document.getElementById('reader-screen').style.display = 'block';
+  document.getElementById('chapter-select').style.display = 'inline-block';
   document.getElementById('chapter-select').value = idx;
 
-  document.getElementById('tab-book').classList.toggle('active', page.type === 'book');
-  document.getElementById('tab-lore').classList.toggle('active', page.type === 'lore');
+  document.getElementById('tab-book').classList.add('active');
+  document.getElementById('tab-lore').classList.remove('active');
 
-  document.getElementById('page-label').textContent = page.label;
-  document.getElementById('page-title').textContent = page.title;
+  document.getElementById('page-label').textContent = ch.label;
+  document.getElementById('page-title').textContent = ch.title;
 
   const content = document.getElementById('page-content');
   content.innerHTML = '';
 
-  if (page.epigraph) {
+  if (ch.epigraph) {
     const epi = document.createElement('div');
     epi.className = 'epigraph';
-    page.epigraph.forEach(line => {
+    ch.epigraph.forEach(line => {
       const p = document.createElement('p');
       p.textContent = line;
       epi.appendChild(p);
     });
-    if (page.epigraphSource) {
+    if (ch.epigraphSource) {
       const src = document.createElement('div');
       src.className = 'epigraph-source';
-      src.textContent = page.epigraphSource;
+      src.textContent = ch.epigraphSource;
       epi.appendChild(src);
     }
     content.appendChild(epi);
   }
 
-  if (page.paragraphs) {
-    const wrap = document.createElement('div');
-    wrap.className = 'story-text';
-    page.paragraphs.forEach(text => {
-      const p = document.createElement('p');
-      if (text === '***') {
-        p.className = 'scene-break';
-        p.textContent = '✦  ✦  ✦';
-      } else {
-        p.textContent = text;
-      }
-      wrap.appendChild(p);
-    });
-    content.appendChild(wrap);
-  }
+  const wrap = document.createElement('div');
+  wrap.className = 'story-text';
+  ch.paragraphs.forEach(text => {
+    const p = document.createElement('p');
+    if (text === '***') {
+      p.className = 'scene-break';
+      p.textContent = '✦  ✦  ✦';
+    } else {
+      p.textContent = text;
+    }
+    wrap.appendChild(p);
+  });
+  content.appendChild(wrap);
 
-  if (page.cards) {
-    page.cards.forEach(c => {
-      const card = document.createElement('div');
-      card.className = 'lore-card';
-      const h3 = document.createElement('h3');
-      h3.textContent = c.title;
-      const p = document.createElement('p');
-      p.textContent = c.text;
-      card.appendChild(h3);
-      card.appendChild(p);
-      content.appendChild(card);
-    });
-  }
-
-  // Нижняя навигация (перелистывание)
   const bottomNav = document.getElementById('bottom-nav');
   bottomNav.innerHTML = '';
 
   if (idx > 0) {
     const prevBtn = document.createElement('button');
     prevBtn.className = 'btn';
-    prevBtn.textContent = '← ' + PAGES[idx - 1].title.split('.')[0];
-    prevBtn.onclick = () => openPage(idx - 1);
+    prevBtn.textContent = '← ' + CHAPTERS[idx - 1].title.split('.')[0];
+    prevBtn.onclick = () => openChapter(idx - 1);
     bottomNav.appendChild(prevBtn);
   } else {
     const coverBtn = document.createElement('button');
@@ -654,12 +837,18 @@ function openPage(idx, restoreScroll = 0) {
     bottomNav.appendChild(coverBtn);
   }
 
-  if (idx < PAGES.length - 1) {
+  if (idx < CHAPTERS.length - 1) {
     const nextBtn = document.createElement('button');
     nextBtn.className = 'btn btn-primary';
-    nextBtn.textContent = PAGES[idx + 1].title.split('.')[0] + ' →';
-    nextBtn.onclick = () => openPage(idx + 1);
+    nextBtn.textContent = CHAPTERS[idx + 1].title.split('.')[0] + ' →';
+    nextBtn.onclick = () => openChapter(idx + 1);
     bottomNav.appendChild(nextBtn);
+  } else {
+    const loreBtn = document.createElement('button');
+    loreBtn.className = 'btn btn-primary';
+    loreBtn.textContent = 'Открыть Полевую тетрадь →';
+    loreBtn.onclick = openNotebook;
+    bottomNav.appendChild(loreBtn);
   }
 
   isRestoring = true;
@@ -668,10 +857,89 @@ function openPage(idx, restoreScroll = 0) {
   setTimeout(() => { isRestoring = false; updateProgressBar(); }, 100);
 }
 
-function saveProgress(idx, scroll) {
-  if (PAGES[idx].type === 'book') {
-    localStorage.setItem('epoha_stali_progress', JSON.stringify({ idx, scroll }));
+function openNotebook() {
+  document.getElementById('unlock-toast').style.display = 'none';
+  document.getElementById('cover-screen').style.display = 'none';
+  document.getElementById('reader-screen').style.display = 'block';
+  document.getElementById('chapter-select').style.display = 'none';
+
+  document.getElementById('tab-book').classList.remove('active');
+  document.getElementById('tab-lore').classList.add('active');
+
+  const maxCh = getProgress().maxChapter || 1;
+  const unlocked = LORE_ENTRIES.filter(e => e.unlockChapter <= maxCh);
+
+  document.getElementById('page-label').textContent = 'Полевой дневник • Эпоха стали';
+  document.getElementById('page-title').textContent = 'Полевая тетрадь Сколля';
+
+  const content = document.getElementById('page-content');
+  content.innerHTML = '';
+
+  const epi = document.createElement('div');
+  epi.className = 'epigraph';
+  epi.innerHTML = '<p>«Пусть лежит в мешке. Если сгину где-нибудь в овраге или в чащобе, может, другой беглец найдёт. Тогда хоть не вслепую пойдёт».</p><div class="epigraph-source">— Из полевых записей Сколля</div>';
+  content.appendChild(epi);
+
+  const status = document.createElement('div');
+  status.className = 'notebook-status';
+  status.textContent = 'Тетрадь заполняется по мере прочтения глав. Сейчас открыто записей: ' + unlocked.length + ' (прочитано до Главы ' + maxCh + ').';
+  content.appendChild(status);
+
+  unlocked.forEach(entry => {
+    const card = document.createElement('div');
+    card.className = 'lore-card';
+
+    const meta = document.createElement('div');
+    meta.className = 'lore-card-meta';
+    meta.textContent = entry.meta;
+    card.appendChild(meta);
+
+    const h3 = document.createElement('h3');
+    h3.textContent = entry.title;
+    card.appendChild(h3);
+
+    entry.text.split('\n').forEach(line => {
+      const p = document.createElement('p');
+      p.textContent = line;
+      card.appendChild(p);
+    });
+
+    if (entry.notes) {
+      entry.notes.forEach(note => {
+        if (note.unlockChapter <= maxCh) {
+          const nDiv = document.createElement('div');
+          nDiv.className = 'margin-note';
+          nDiv.innerHTML = '<strong>' + note.author + '</strong>' + note.text;
+          card.appendChild(nDiv);
+        }
+      });
+    }
+
+    content.appendChild(card);
+  });
+
+  const lockedTitle = document.createElement('div');
+  lockedTitle.className = 'lore-section-title';
+  lockedTitle.textContent = 'Незаполненные листы тетради';
+  content.appendChild(lockedTitle);
+
+  for (let i = 1; i <= EMPTY_SLOTS_COUNT; i++) {
+    const lCard = document.createElement('div');
+    lCard.className = 'locked-card';
+    lCard.innerHTML = '<span>Лист №' + (unlocked.length + i) + ' — Чистый пергамент</span><span>Откроется в следующих главах</span>';
+    content.appendChild(lCard);
   }
+
+  const bottomNav = document.getElementById('bottom-nav');
+  bottomNav.innerHTML = '';
+  const backBtn = document.createElement('button');
+  backBtn.className = 'btn btn-primary';
+  backBtn.textContent = '← Вернуться к чтению (' + CHAPTERS[currentChapterIdx].title.split('.')[0] + ')';
+  backBtn.onclick = () => openChapter(currentChapterIdx, getProgress().scroll || 0);
+  bottomNav.appendChild(backBtn);
+
+  window.scrollTo(0, 0);
+  updateProgressBar();
 }
 
 function updateProgressBar() {
@@ -683,8 +951,8 @@ function updateProgressBar() {
 
 window.addEventListener('scroll', () => {
   updateProgressBar();
-  if (!isRestoring && document.getElementById('reader-screen').style.display === 'block') {
-    saveProgress(currentIdx, window.scrollY);
+  if (!isRestoring && document.getElementById('tab-book').classList.contains('active')) {
+    saveProgress(currentChapterIdx, window.scrollY);
   }
 });
 
