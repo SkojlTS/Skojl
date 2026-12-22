@@ -23,27 +23,29 @@
       min-height: 100vh;
     }
     .controls {
-      width: 400px;
+      width: 420px;
       max-width: 100%;
-      padding: 20px;
+      padding: 18px 20px;
       background: var(--panel);
       border-right: 1px solid var(--border);
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 11px;
+      max-height: 100vh;
+      overflow-y: auto;
     }
     h2 {
       margin: 0 0 2px;
       color: var(--copper);
-      font-size: 1.2em;
+      font-size: 1.15em;
       text-transform: uppercase;
       letter-spacing: 0.06em;
     }
     label {
-      font-size: 0.82em;
+      font-size: 0.8em;
       color: #9e9385;
       display: block;
-      margin-bottom: 3px;
+      margin-bottom: 2px;
     }
     textarea, input[type="text"], input[type="file"] {
       width: 100%;
@@ -52,21 +54,33 @@
       border: 1px solid var(--border);
       padding: 7px 10px;
       font-family: Georgia, serif;
-      font-size: 0.88em;
+      font-size: 0.86em;
     }
-    textarea { resize: vertical; min-height: 85px; line-height: 1.4; }
+    textarea { resize: vertical; min-height: 76px; line-height: 1.38; }
     .presets {
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
     }
-    .sliders {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
+    .page-group {
       background: #11100f;
       padding: 10px;
       border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .group-title {
+      font-size: 0.82em;
+      color: var(--copper);
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .sliders-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
     }
     input[type="range"] { width: 100%; accent-color: var(--copper); }
     .btn {
@@ -87,7 +101,7 @@
       font-weight: bold;
       padding: 12px;
       font-size: 0.92em;
-      margin-top: 4px;
+      margin-top: 2px;
     }
     .btn-main:hover { background: #dc8e59; color: #11100f; }
     .preview-area {
@@ -100,7 +114,7 @@
     }
     canvas {
       max-width: 100%;
-      max-height: 90vh;
+      max-height: 92vh;
       border: 1px solid var(--border);
       box-shadow: 0 20px 50px rgba(0,0,0,0.85);
     }
@@ -124,33 +138,49 @@
     </div>
   </div>
 
-  <div class="sliders">
-    <div>
-      <label>Размер шрифта: <span id="val-size">17</span></label>
-      <input type="range" id="ctrl-size" min="12" max="26" step="0.5" value="17" oninput="updateSliders()">
-    </div>
-    <div>
-      <label>Высота (выше/ниже): <span id="val-y">36</span>%</label>
-      <input type="range" id="ctrl-y" min="20" max="55" step="0.5" value="36" oninput="updateSliders()">
-    </div>
-    <div>
-      <label>Сдвиг влево/вправо: <span id="val-x">25</span>%</label>
-      <input type="range" id="ctrl-x" min="15" max="35" step="0.5" value="25" oninput="updateSliders()">
-    </div>
-    <div>
-      <label>Наклон: <span id="val-angle">-15</span>°</label>
-      <input type="range" id="ctrl-angle" min="-25" max="0" step="0.5" value="-15" oninput="updateSliders()">
-    </div>
+  <div>
+    <label>Общий размер шрифта: <span id="val-size">16.5</span></label>
+    <input type="range" id="ctrl-size" min="11" max="25" step="0.5" value="16.5" oninput="updateSliders()">
   </div>
 
-  <div>
-    <label>Левая страница тетради:</label>
+  <!-- ЛЕВАЯ СТРАНИЦА -->
+  <div class="page-group">
+    <div class="group-title">Левая страница</div>
     <textarea id="left-text" oninput="draw()"></textarea>
+    <div class="sliders-3">
+      <div>
+        <label>Наклон: <span id="val-l-angle">-15</span>°</label>
+        <input type="range" id="ctrl-l-angle" min="-28" max="5" step="0.5" value="-15" oninput="updateSliders()">
+      </div>
+      <div>
+        <label>Высота: <span id="val-l-y">36</span>%</label>
+        <input type="range" id="ctrl-l-y" min="18" max="55" step="0.5" value="36" oninput="updateSliders()">
+      </div>
+      <div>
+        <label>Сдвиг X: <span id="val-l-x">25</span>%</label>
+        <input type="range" id="ctrl-l-x" min="14" max="36" step="0.5" value="25" oninput="updateSliders()">
+      </div>
+    </div>
   </div>
 
-  <div>
-    <label>Правая страница тетради:</label>
+  <!-- ПРАВАЯ СТРАНИЦА -->
+  <div class="page-group">
+    <div class="group-title">Правая страница</div>
     <textarea id="right-text" oninput="draw()"></textarea>
+    <div class="sliders-3">
+      <div>
+        <label>Наклон: <span id="val-r-angle">-14</span>°</label>
+        <input type="range" id="ctrl-r-angle" min="-28" max="5" step="0.5" value="-14" oninput="updateSliders()">
+      </div>
+      <div>
+        <label>Высота: <span id="val-r-y">30</span>%</label>
+        <input type="range" id="ctrl-r-y" min="18" max="55" step="0.5" value="30" oninput="updateSliders()">
+      </div>
+      <div>
+        <label>Сдвиг X: <span id="val-r-x">50</span>%</label>
+        <input type="range" id="ctrl-r-x" min="40" max="62" step="0.5" value="50" oninput="updateSliders()">
+      </div>
+    </div>
   </div>
 
   <div>
@@ -207,9 +237,15 @@ document.getElementById('bg-input').addEventListener('change', function(e) {
 
 function updateSliders() {
   document.getElementById('val-size').textContent = document.getElementById('ctrl-size').value;
-  document.getElementById('val-y').textContent = document.getElementById('ctrl-y').value;
-  document.getElementById('val-x').textContent = document.getElementById('ctrl-x').value;
-  document.getElementById('val-angle').textContent = document.getElementById('ctrl-angle').value;
+
+  document.getElementById('val-l-angle').textContent = document.getElementById('ctrl-l-angle').value;
+  document.getElementById('val-l-y').textContent = document.getElementById('ctrl-l-y').value;
+  document.getElementById('val-l-x').textContent = document.getElementById('ctrl-l-x').value;
+
+  document.getElementById('val-r-angle').textContent = document.getElementById('ctrl-r-angle').value;
+  document.getElementById('val-r-y').textContent = document.getElementById('ctrl-r-y').value;
+  document.getElementById('val-r-x').textContent = document.getElementById('ctrl-r-x').value;
+
   draw();
 }
 
@@ -323,15 +359,19 @@ function draw() {
   const footerTitle = document.getElementById('footer-title').value;
 
   const fontRatio = Number(document.getElementById('ctrl-size').value) / 1000;
-  const startYRatio = Number(document.getElementById('ctrl-y').value) / 100;
-  const startXRatio = Number(document.getElementById('ctrl-x').value) / 100;
-  const angleRad = (Number(document.getElementById('ctrl-angle').value) * Math.PI) / 180;
-
   const lineH = Math.round(h * (fontRatio * 1.15));
   const pageMaxW = Math.round(w * 0.215);
 
-  drawPageText(leftText, w * startXRatio, h * startYRatio, pageMaxW, lineH, angleRad, fontRatio);
-  drawPageText(rightText, w * (startXRatio + 0.245), h * (startYRatio - 0.062), pageMaxW, lineH, angleRad, fontRatio);
+  const lAngleRad = (Number(document.getElementById('ctrl-l-angle').value) * Math.PI) / 180;
+  const lY = h * (Number(document.getElementById('ctrl-l-y').value) / 100);
+  const lX = w * (Number(document.getElementById('ctrl-l-x').value) / 100);
+
+  const rAngleRad = (Number(document.getElementById('ctrl-r-angle').value) * Math.PI) / 180;
+  const rY = h * (Number(document.getElementById('ctrl-r-y').value) / 100);
+  const rX = w * (Number(document.getElementById('ctrl-r-x').value) / 100);
+
+  drawPageText(leftText, lX, lY, pageMaxW, lineH, lAngleRad, fontRatio);
+  drawPageText(rightText, rX, rY, pageMaxW, lineH, rAngleRad, fontRatio);
 
   drawQRBlock(w, h, qrUrl, footerTitle);
 }
@@ -347,4 +387,3 @@ applyPreset('song');
 </script>
 </body>
 </html>
-
