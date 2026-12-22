@@ -982,7 +982,7 @@ function openChapter(idx, restoreScroll = 0) {
     loreBtn.onclick = openNotebook;
     bottomNav.appendChild(loreBtn);
   }
-}
+
     isRestoring = true;
   window.scrollTo(0, restoreScroll);
   saveProgress(idx, restoreScroll);
@@ -990,7 +990,6 @@ function openChapter(idx, restoreScroll = 0) {
     ym(115276611, 'hit', '#glava-' + ch.chapterNum, { title: ch.title });
   }
   setTimeout(() => { isRestoring = false; updateProgressBar(); }, 100);
-}
 
 }
 
