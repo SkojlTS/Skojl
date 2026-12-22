@@ -346,7 +346,18 @@
       color: #f2ebe1;
       font-size: 1.25em;
     }
+    
+    .lore-image {
+      width: 100%;
+      max-height: 460px;
+      object-fit: cover;
+      object-position: top;
+      border: 1px solid var(--border-color);
+      margin: 10px 0 14px;
+      display: block;
+    }
 
+    
     .lore-card p {
       text-indent: 0;
       text-align: left;
@@ -755,6 +766,7 @@ const LORE_ENTRIES = [
     unlockChapter: 2,
     meta: 'Досье • Орден Святого Огня',
     title: 'Десятник Эдвин (Старый Пёс)',
+    image: 'edwin.jpg',
     text: 'Старший полевой десятник «Псов Пепла». Сухопарый ветеран со шрамом от виска до подбородка и связкой соляных амулетов на кирасе. Прагматичный солдат, который презирает интриганов Скриптория и держит слово. Именно он вытащил Сколля из погреба на пепелище, дал ему имя и поручился за него головой перед командором Варном.',
     notes: [
       {
@@ -1033,7 +1045,16 @@ function openNotebook() {
     const h3 = document.createElement('h3');
     h3.textContent = entry.title;
     card.appendChild(h3);
+    if (entry.image) {
+      const img = document.createElement('img');
+      img.src = entry.image;
+      img.alt = entry.title;
+      img.className = 'lore-image';
+      img.onerror = function() { this.style.display = 'none'; };
+      card.appendChild(img);
+    }
 
+    
     entry.text.split('\n').forEach(line => {
       const p = document.createElement('p');
       p.textContent = line;
