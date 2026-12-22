@@ -283,56 +283,48 @@ function drawPageText(text, x, y, maxWidth, lineHeight, angleRad, fontRatio) {
 }
 
 function drawQRBlock(w, h, url, title) {
-  if (!url.trim()) return;
-  try {
-    const qr = QR(url.trim());
-    const count = qr.getModuleCount();
-    const margin = Math.round(w * 0.038);
-    const qrBoxSize = Math.round(w * 0.135);
-    const pad = Math.round(qrBoxSize * 0.09);
-    const cellSize = (qrBoxSize - pad * 2) / count;
+  if (!url.trim() || typeof QRious === 'undefined') return;
 
-    const boxX = margin;
-    const boxY = h - qrBoxSize - margin;
+  const margin = Math.round(w * 0.038);
+  const qrBoxSize = Math.round(w * 0.145);
+  const boxX = margin;
+  const boxY = h - qrBoxSize - margin;
 
-    ctx.save();
-    ctx.fillStyle = 'rgba(15, 13, 11, 0.86)';
-    ctx.fillRect(boxX, boxY, qrBoxSize, qrBoxSize);
-    ctx.strokeStyle = '#c87d4b';
-    ctx.lineWidth = Math.max(1.5, w * 0.002);
-    ctx.strokeRect(boxX, boxY, qrBoxSize, qrBoxSize);
+  // Генерируем QR-код через QRious
+  const qr = new QRious({
+    value: url.trim(),
+    size: qrBoxSize,
+    background: '#110f0d',
+    foreground: '#ead2b5',
+    level: 'M'
+  });
 
-    ctx.fillStyle = '#ead2b5';
-    for (let r = 0; r < count; r++) {
-      for (let c = 0; c < count; c++) {
-        if (qr.isDark(r, c)) {
-          ctx.fillRect(
-            boxX + pad + c * cellSize,
-            boxY + pad + r * cellSize,
-            Math.ceil(cellSize),
-            Math.ceil(cellSize)
-          );
-        }
-      }
-    }
+  ctx.save();
+  // Тёмная подложка и медная рамка
+  ctx.fillStyle = 'rgba(15, 13, 11, 0.88)';
+  ctx.fillRect(boxX - 4, boxY - 4, qrBoxSize + 8, qrBoxSize + 8);
+  ctx.drawImage(qr.canvas, boxX, boxY, qrBoxSize, qrBoxSize);
+  ctx.strokeStyle = '#c87d4b';
+  ctx.lineWidth = Math.max(1.5, w * 0.0022);
+  ctx.strokeRect(boxX - 4, boxY - 4, qrBoxSize + 8, qrBoxSize + 8);
 
-    const textX = boxX + qrBoxSize + Math.round(w * 0.018);
-    const textCenterY = boxY + qrBoxSize / 2;
+  // Плашка с названием книги справа от QR-кода
+  const textX = boxX + qrBoxSize + Math.round(w * 0.02);
+  const textCenterY = boxY + qrBoxSize / 2;
 
-    ctx.fillStyle = '#e8c39e';
-    ctx.font = 'bold ' + Math.round(w * 0.023) + 'px Georgia, serif';
-    ctx.fillText(title.toUpperCase(), textX, textCenterY - Math.round(w * 0.015));
+  ctx.fillStyle = '#e8c39e';
+  ctx.font = 'bold ' + Math.round(w * 0.024) + 'px Georgia, serif';
+  ctx.fillText(title.toUpperCase(), textX, textCenterY - Math.round(w * 0.014));
 
-    ctx.fillStyle = '#b8a998';
-    ctx.font = 'italic ' + Math.round(w * 0.0155) + 'px Georgia, serif';
-    ctx.fillText('Наведи камеру, чтобы читать', textX, textCenterY + Math.round(w * 0.008));
+  ctx.fillStyle = '#b8a998';
+  ctx.font = 'italic ' + Math.round(w * 0.016) + 'px Georgia, serif';
+  ctx.fillText('Наведи камеру, чтобы читать', textX, textCenterY + Math.round(w * 0.009));
 
-    ctx.fillStyle = '#c87d4b';
-    ctx.font = Math.round(w * 0.0145) + 'px Georgia, serif';
-    ctx.fillText(url.replace(/^https?:\/\//, ''), textX, textCenterY + Math.round(w * 0.028));
+  ctx.fillStyle = '#c87d4b';
+  ctx.font = Math.round(w * 0.015) + 'px Georgia, serif';
+  ctx.fillText(url.replace(/^https?:\/\//, ''), textX, textCenterY + Math.round(w * 0.03));
 
-    ctx.restore();
-  } catch (e) {}
+  ctx.restore();
 }
 
 function draw() {
@@ -384,6 +376,15 @@ function downloadCard() {
 }
 
 applyPreset('song');
+  
 </script>
+  applyPreset('song');
+</script>
+
+<script>
+  var q = 'https://' + 'cdnjs.' + 'cloudflare.' + 'com/ajax/libs/qrious/4.0.2/qrious.min.js';
+  document.write('<script src="' + q + '"><\/script>');
+</script>
+
 </body>
 </html>
