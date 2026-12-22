@@ -741,6 +741,21 @@ const CHAPTERS = [
 }
 ];
 
+  CHAPTERS.push(
+  { chapterNum: 6,  releaseDate: '2026-12-28T12:00:00', label: 'Книга I • Глава 6',  title: 'Глава 6. Первый снег за кордоном', file: 'glava-06.txt' },
+  { chapterNum: 7,  releaseDate: '2026-12-31T12:00:00', label: 'Книга I • Глава 7',  title: 'Глава 7. Внизу, где гаснет огонь', file: 'glava-07.txt' },
+  { chapterNum: 8,  releaseDate: '2027-01-03T12:00:00', label: 'Книга I • Глава 8',  title: 'Глава 8. Зазубрина на стали', file: 'glava-08.txt' },
+  { chapterNum: 9,  releaseDate: '2027-01-06T12:00:00', label: 'Книга I • Глава 9',  title: 'Глава 9. Железо, мыло и чужие койки', file: 'glava-09.txt' },
+  { chapterNum: 10, releaseDate: '2027-01-09T12:00:00', label: 'Книга I • Глава 10', title: 'Глава 10. Туман в овраге', file: 'glava-10.txt' },
+  { chapterNum: 11, releaseDate: '2027-01-12T12:00:00', label: 'Книга I • Глава 11', title: 'Глава 11. Запах серы', file: 'glava-11.txt' },
+  { chapterNum: 12, releaseDate: '2027-01-15T12:00:00', label: 'Книга I • Глава 12', title: 'Глава 12. Чужой костёр и своя сталь', file: 'glava-12.txt' },
+  { chapterNum: 13, releaseDate: '2027-01-18T12:00:00', label: 'Книга I • Глава 13', title: 'Глава 13. Передышка в пургу', file: 'glava-13.txt' },
+  { chapterNum: 14, releaseDate: '2027-01-21T12:00:00', label: 'Книга I • Глава 14', title: 'Глава 14. Дым по Уставу', file: 'glava-14.txt' },
+  { chapterNum: 15, releaseDate: '2027-01-24T12:00:00', label: 'Книга I • Глава 15', title: 'Глава 15. Тень на крышах Белограда', file: 'glava-15.txt' },
+  { chapterNum: 16, releaseDate: '2027-01-27T12:00:00', label: 'Книга I • Глава 16', title: 'Глава 16. Без белого плаща', file: 'glava-16.txt' }
+);
+
+  
 const VISIBLE_CHAPTERS = CHAPTERS.filter(c => !c.releaseDate || new Date() >= new Date(c.releaseDate));
 
   /* ==========================================================================
@@ -781,18 +796,65 @@ const LORE_ENTRIES = [
     unlockChapter: 4,
     meta: 'Белоград • Дом у южной стены',
     title: 'Семья десятника (Хельга, Ада и Йен)',
-    text: 'Единственное место в Ледяном Пределе, где не пахнет углём, ладаном и Уставом. Хельга — хозяйка дома с тёплой изразцовой печью и пирогами с олениной. Её дочь Ада (колючая на язык, с двумя русыми косами и старым соседским арбалетом) и младший сын Йен стали для Сколля первой настоящей семьёй после пожара на хуторе.'
+    text: 'Единственное место в Ледяном Пределе, где не пахнет углём, ладаном и Уставом. Хельга — хозяйка дома с тёплой изразцовой печью и пирогами с олениной. Её дочь Ада (колючая на язык, с русой косой и старым арбалетом) и младший сын Йен стали для Сколля первой настоящей семьёй после пожара на хуторе.'
   },
   {
     category: 'world',
     unlockChapter: 5,
     meta: 'Закрытый реестр • Высший Капитул',
     title: 'Инквизиторы Багровой Печати',
-    text: 'Тайный карательный круг Ордена в глухих латах и медных масках. Ведают казнями отступников, охраной нижних казематов Цитадели и закрытыми алхимическими опытами, о которых запрещено даже шептаться в казармах послушников.'
+    text: 'Тайный карательный круг Ордена в глухих латах и медных масках. Ведают казнями отступников, охраной нижних казематов Цитадели и закрытыми алхимическими опытами, о которых запрещено даже шептаться в казармах послушников.',
+    notes: [
+      {
+        unlockChapter: 8,
+        author: 'Тайная приписка (после Ледяного Разлома):',
+        text: '«В старом погребе Разлома нашли выгоревшего изнутри бойца в белом плаще и глухой железной маске без прорезей для глаз. Десятник спрятал оброненную медную бляху с багровой печатью в кладке внешней стены».'
+      }
+    ]
+  },
+  {
+    category: 'bestiary',
+    unlockChapter: 6,
+    meta: 'Бестиарий • Индекс I–II (Ледяной Предел)',
+    title: 'Белый студень',
+    image: 'studen.jpg',
+    text: 'Крупная многоножка-полоз до полуторы сажени длиной, закованная в пластины мутного льда. Перед атакой накрывает окрестности резким падением температуры, сковывая несмазанные пряжки и замки.\n\nПометка Сколля: «Обычный клинок об панцирь рассыпается в крошку. Бить только дробящим — ребристым краем баклера в щель за головой, потом сразу добивать смоляным факелом».'
+  },
+  {
+    category: 'bestiary',
+    unlockChapter: 7,
+    meta: 'Бестиарий • Индекс I (Штольни и пещеры)',
+    title: 'Светоед',
+    image: 'svetoed.jpg',
+    text: 'Слепой пещерный нетопырь с матовыми чешуйками. Не выносит света и мгновенно гасит открытое пламя в фонарях, после чего бесшумно пикирует сверху и душит добычу широкими кожистыми перепонками.\n\nПометка Сколля: «Если фитиль в фонаре вытянулся синей иглой и погас — огниво не чиркать! Прижаться спиной к стене, закрыть лицо и бить щитом себе по затылку».'
+  },
+  {
+    category: 'bestiary',
+    unlockChapter: 10,
+    meta: 'Бестиарий • Индекс II (Туманные овраги)',
+    title: 'Белёсый ходок',
+    image: 'hodok.jpg',
+    text: 'Высокая, истощённая фигура с натянутой на кости серой кожей и длинными ветвистыми лапами. Обитает в низинах со сладковатым туманом; выдыхает облако едких белёсых спор, сжигающих лёгкие без защиты.\n\nПометка Сколля: «Уксусно-угольную повязку надевать ДО спуска в овраг. Колющими в грудь не бить — рубить только по суставам рук и ног».'
+  },
+  {
+    category: 'bestiary',
+    unlockChapter: 11,
+    meta: 'Бестиарий • Индекс I–II (Север и Дикое Поле)',
+    title: 'Огарёк (Угольный волк)',
+    image: 'ogarek.jpg',
+    text: 'Хищник без шерсти с обугленной, растрескавшейся шкурой, сквозь щели которой тлеет живой багровый жар. Выдыхает угарный газ с серной гарью и идёт на свет открытого огня.\n\nПометка Сколля: «Если в тишине затрещали угли и потянуло серой — костёр тушить сразу. От воды и сырой земли жар в груди твари захлёбывается».'
+  },
+  {
+    category: 'persons',
+    unlockChapter: 15,
+    meta: 'Особая запись • Нижние казематы',
+    title: 'Неизвестная беглянка из Цитадели',
+    image: 'lian_shadow.jpg',
+    text: 'Невысокий, гибкий силуэт в рваном тёмном плаще, вырвавшийся из закрытых подвалов Верхнего Капитула. На тонком запястье — обломок железного обруча с багровой печатью. На лютом ночном морозе от неё не шло ни облачка пара, а двухсаженную стену посада она перемахнула с места, оставив на снегу одну почти чёрную каплю крови.'
   }
 ];
 
-const EMPTY_SLOTS_COUNT = 5;
+const EMPTY_SLOTS_COUNT = 3;
 let currentChapterIdx = 0;
 let isRestoring = false;
 let toastTimer = null;
@@ -842,7 +904,7 @@ function startNotebook() {
 }
 
 /* ==========================================================================
-   4. ЛОГИКА СОХРАНЕНИЯ ПРОГРЕССА И ОТОБРАЖЕНИЯ
+   4. ЛОГИКА СОХРАНЕНИЯ ПРОГРЕССА И ОТОБРАЖЕНИЯ (С ПОДДЕРЖКОЙ .TXT ФАЙЛОВ)
    ========================================================================== */
 function getProgress() {
   try {
@@ -915,7 +977,23 @@ function showCover() {
   window.scrollTo(0, 0);
 }
 
-function openChapter(idx, restoreScroll = 0) {
+function renderParagraphs(container, paragraphsArray) {
+  const wrap = document.createElement('div');
+  wrap.className = 'story-text';
+  paragraphsArray.forEach(text => {
+    const p = document.createElement('p');
+    if (text === '***') {
+      p.className = 'scene-break';
+      p.textContent = '✦  ✦  ✦';
+    } else {
+      p.textContent = text;
+    }
+    wrap.appendChild(p);
+  });
+  container.appendChild(wrap);
+}
+
+async function openChapter(idx, restoreScroll = 0) {
   currentChapterIdx = idx;
   const ch = VISIBLE_CHAPTERS[idx];
 
@@ -950,19 +1028,30 @@ function openChapter(idx, restoreScroll = 0) {
     content.appendChild(epi);
   }
 
-  const wrap = document.createElement('div');
-  wrap.className = 'story-text';
-  ch.paragraphs.forEach(text => {
-    const p = document.createElement('p');
-    if (text === '***') {
-      p.className = 'scene-break';
-      p.textContent = '✦  ✦  ✦';
-    } else {
-      p.textContent = text;
+  // Если глава загружается из отдельного .txt файла
+  if (ch.file && !ch.paragraphs) {
+    const loader = document.createElement('div');
+    loader.className = 'notebook-status';
+    loader.textContent = 'Открываем страницу хроники...';
+    content.appendChild(loader);
+    try {
+      const resp = await fetch(ch.file);
+      if (!resp.ok) throw new Error('Файл не найден');
+      const rawText = await resp.text();
+      let lines = rawText.split(/\r?\n/).map(l => l.trim()).filter(l => l.length > 0);
+      // Если первая строка в .txt дублирует заголовок главы — убираем её
+      if (lines.length > 0 && lines[0].toLowerCase().startsWith('глава ' + ch.chapterNum)) {
+        lines.shift();
+      }
+      ch.paragraphs = lines;
+      loader.remove();
+      renderParagraphs(content, ch.paragraphs);
+    } catch (e) {
+      loader.textContent = 'Глава готовится к публикации. Загрузите файл ' + ch.file + ' в репозиторий.';
     }
-    wrap.appendChild(p);
-  });
-  content.appendChild(wrap);
+  } else if (ch.paragraphs) {
+    renderParagraphs(content, ch.paragraphs);
+  }
 
   const bottomNav = document.getElementById('bottom-nav');
   bottomNav.innerHTML = '';
@@ -995,14 +1084,13 @@ function openChapter(idx, restoreScroll = 0) {
     bottomNav.appendChild(loreBtn);
   }
 
-    isRestoring = true;
+  isRestoring = true;
   window.scrollTo(0, restoreScroll);
   saveProgress(idx, restoreScroll);
   if (typeof ym === 'function') {
     ym(115276611, 'hit', '#glava-' + ch.chapterNum, { title: ch.title });
   }
   setTimeout(() => { isRestoring = false; updateProgressBar(); }, 100);
-
 }
 
 function openNotebook() {
@@ -1045,6 +1133,7 @@ function openNotebook() {
     const h3 = document.createElement('h3');
     h3.textContent = entry.title;
     card.appendChild(h3);
+
     if (entry.image) {
       const img = document.createElement('img');
       img.src = entry.image;
@@ -1054,7 +1143,6 @@ function openNotebook() {
       card.appendChild(img);
     }
 
-    
     entry.text.split('\n').forEach(line => {
       const p = document.createElement('p');
       p.textContent = line;
